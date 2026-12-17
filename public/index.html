@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e2f27" />
+  <meta name="description" content="拾味山河 · 一张可以逐级下钻到省、市、区县与道路的中国旅行必体验地图。发现值得专程去的地方与一定要吃到的味道，和所有旅行者一起讨论。" />
+  <title>拾味山河 · 中国旅行必体验地图</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261217b" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.7-5.5 6.7-11A6.7 6.7 0 0 0 5.3 10c0 5.5 6.7 11 6.7 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.4 5.7a5 5 0 0 0-7.1 0L12 7l-1.3-1.3a5 5 0 1 0-7.1 7.1L12 21l8.4-8.2a5 5 0 0 0 0-7.1Z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.2c0 4-3.6 7.2-8 7.2a9.3 9.3 0 0 1-2.5-.3L5 20l1.2-3.2A6.8 6.8 0 0 1 4 11.2C4 7.2 7.6 4 12 4s8 3.2 8 7.2Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 8.5 4.4-8.5 4.4-8.5-4.4L12 3Z"/><path d="m4.5 12.2 7.5 3.9 7.5-3.9M4.5 16.6l7.5 3.9 7.5-3.9"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.1" class="fill"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.7 9.4h16.6M3.7 14.6h16.6M12 3.5c2.1 2.3 3.2 5.2 3.2 8.5S14.1 18.2 12 20.5c-2.1-2.3-3.2-5.2-3.2-8.5S9.9 5.8 12 3.5Z"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8.5 6H18v9.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.5-4M8.2 13.2l7.5 4"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5c.8 4.8 3.2 7.2 8 8-4.8.8-7.2 3.2-8 8-.8-4.8-3.2-7.2-8-8 4.8-.8 7.2-3.2 8-8Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3.8 11.5 16.4-7.2-4.9 16.2-3.3-6.6-8.2-2.4Z"/><path d="m12 13.9 4.2-4.2"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.7-4.2L3.5 9.5M4 5v4.5h4.5M4 13a8 8 0 0 0 14.7 4.2l1.8-2.7M20 19v-4.5h-4.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 10.5v6M12 7.4v.2"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M7 3v8M4.5 3v4.2A2.5 2.5 0 0 0 7 9.7a2.5 2.5 0 0 0 2.5-2.5V3M7 9.7V21M16.5 3c-1.7 2.3-2.3 5-2.3 8.3 0 1.4 1 2.2 2.3 2.2s2.3-.8 2.3-2.2C18.8 8 18.2 5.3 16.5 3ZM16.5 13.5V21"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m9.5 4-6 2.5v14l6-2.5 5 2.5 6-2.5v-14l-6 2.5-5-2.5Z"/><path d="M9.5 4v14M14.5 6.5v14"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7.5h16M4 12h16M4 16.5h11"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16M5.5 13.5 12 20l6.5-6.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18h3.3a4 4 0 0 0 0-8H9.2a4 4 0 0 1 0-8h6.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.8"/><path d="m10.5 21 1.2-5.2-2.2-2.2 1.3-4.2 3.1 1.5 1.9 3.1M11.7 15.8l3.4 1.5 1.2 3.7M8.8 9.4 6.5 11M15.9 10.7l2.6 1.1"/></symbol>
+    <symbol id="i-transit" viewBox="0 0 24 24"><rect x="5.5" y="4" width="13" height="13" rx="3"/><path d="M5.5 10h13M9 20l1.2-4M15 20l-1.2-4M9 6.5h.1M15 6.5h.1"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 15 1.5-5.5h11L19 15"/><path d="M4 15h16v3.5H4z"/><circle cx="7.5" cy="18.5" r="1.2"/><circle cx="16.5" cy="18.5" r="1.2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="13" rx="3"/><circle cx="12" cy="13" r="4"/><path d="m8 6.5 1.4-2.5h5.2L16 6.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 7.5 12 12l3-4.5M8.8 12h6.4M8.8 15h6.4M12 12v6.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19.5c-.5-7.5 4.2-13 14.5-14 1 10-4 15.5-11.5 15.5H5Z"/><path d="M5 19.5c2.5-4.8 6.2-7.8 10.5-9.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.6c2.6-.2 4.5 1.8 4.5 4.4"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <div id="map" aria-label="中国旅行必体验地图，可逐级查看省、市、区县边界"></div>
+    <div class="map-grain" aria-hidden="true"></div>
+
+    <div class="map-ui">
+      <header class="map-topbar">
+        <nav class="breadcrumb" id="breadcrumb" aria-label="当前行政区层级"></nav>
+        <div class="top-actions">
+          <button class="action-ghost" id="talk-button" type="button">
+            <svg class="icon"><use href="#i-message"/></svg>
+            <span>讨论广场</span>
+            <span class="talk-dot" id="talk-dot" hidden></span>
+          </button>
+          <button class="action-ghost amap-action" id="amap-button" type="button" title="打开高德地图网页，查看更详细的路网与 POI">
+            <svg class="icon"><use href="#i-map"/></svg>
+            <span>高德详图</span>
+          </button>
+          <button class="action-ghost trip-action" id="trip-button" type="button" title="打开一日行程规划">
+            <svg class="icon"><use href="#i-route"/></svg>
+            <span>我的行程</span>
+            <span class="trip-count-badge" id="trip-count-badge" hidden>0</span>
+          </button>
+          <button class="action-primary" id="add-spot-button" type="button">
+            <svg class="icon"><use href="#i-plus"/></svg>
+            <span>标记新地点</span>
+          </button>
+        </div>
+      </header>
+
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="打开探索面板" aria-expanded="false">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+
+      <aside class="sidebar" id="sidebar" aria-label="探索面板">
+        <div class="sidebar-scroll">
+          <header class="brand">
+            <div class="brand-row">
+              <a class="brand-mark" href="/" aria-label="拾味山河首页">
+                <svg viewBox="0 0 52 52" aria-hidden="true">
+                  <circle cx="26" cy="26" r="24.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".35"/>
+                  <circle cx="34.5" cy="18" r="6.2" fill="#C5563B"/>
+                  <path d="M10 35.5c5.2-8.4 10-12.4 15.4-12.4 4.3 0 7.2 2.4 9.8 5.2 2.3 2.5 4.2 4.7 7 5.5" fill="none" stroke="#2F4A3C" stroke-width="2.3" stroke-linecap="round"/>
+                  <path d="M11.5 41.5c5.5-4.3 10.6-6.2 15.6-6.2 4.8 0 9.2 1.7 13.5 5.2" fill="none" stroke="#2F4A3C" stroke-width="1.3" stroke-linecap="round" opacity=".55"/>
+                </svg>
+              </a>
+              <div class="brand-title">
+                <div class="brand-name">拾味山河</div>
+                <div class="brand-en">TASTE THE LAND</div>
+              </div>
+              <button class="icon-button sidebar-close" id="sidebar-close" type="button" aria-label="关闭探索面板">
+                <svg class="icon"><use href="#i-close"/></svg>
+              </button>
+            </div>
+            <p class="brand-tagline">把旅途，吃成一张地图。<br/>从省到县，找到非去不可的那一口。</p>
+          </header>
+
+          <div class="search-wrap" id="search-wrap">
+            <div class="search-box">
+              <svg class="icon search-icon"><use href="#i-search"/></svg>
+              <input id="search-input" type="search" placeholder="搜省、市、区县或目的地" autocomplete="off" spellcheck="false" aria-label="搜索行政区或目的地" aria-controls="search-results" aria-expanded="false" />
+              <kbd class="search-kbd" aria-hidden="true">Ctrl K</kbd>
+              <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索" hidden>
+                <svg class="icon"><use href="#i-close"/></svg>
+              </button>
+            </div>
+            <div class="search-results" id="search-results" hidden></div>
+          </div>
+
+          <div class="coverage">
+            <div class="coverage-item"><strong id="stat-provinces">—</strong><span>省级</span></div>
+            <div class="coverage-divider"></div>
+            <div class="coverage-item"><strong id="stat-cities">—</strong><span>市 / 州</span></div>
+            <div class="coverage-divider"></div>
+            <div class="coverage-item"><strong id="stat-counties">—</strong><span>区县</span></div>
+            <div class="coverage-note"><span class="live-dot"></span>边界数据已就绪 · 可下钻至道路</div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="探索方式">
+            <button class="tab is-active" data-tab="explore" role="tab" aria-selected="true">精选目的地<span class="tab-count" id="tab-spot-count"></span></button>
+            <button class="tab" data-tab="regions" role="tab" aria-selected="false">行政区划</button>
+            <button class="tab" data-tab="talk" role="tab" aria-selected="false">旅行热聊<span class="tab-hot">HOT</span></button>
+            <button class="tab" data-tab="trip" role="tab" aria-selected="false">行程规划<span class="tab-count" id="tab-trip-count"></span></button>
+          </div>
+
+          <section class="tab-panel" data-panel="explore" role="tabpanel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow" id="explore-eyebrow">EDITOR'S PICKS</p>
+                <h2 id="explore-title">值得专程去</h2>
+              </div>
+              <span class="result-count" id="spot-count"></span>
+            </div>
+            <div class="filter-chips" id="filter-chips" role="group" aria-label="按体验类型筛选">
+              <button class="chip is-active" data-category="all" type="button"><span class="chip-dot all"></span>全部</button>
+              <button class="chip" data-category="sight" type="button"><span class="chip-dot sight"></span>必去风景</button>
+              <button class="chip" data-category="food" type="button"><span class="chip-dot food"></span>必吃味道</button>
+              <button class="chip" data-category="experience" type="button"><span class="chip-dot experience"></span>在地体验</button>
+              <button class="chip" data-category="night" type="button"><span class="chip-dot night"></span>夜市烟火</button>
+            </div>
+            <div class="spot-list" id="spot-list"></div>
+          </section>
+
+          <section class="tab-panel" data-panel="regions" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ADMINISTRATIVE ATLAS</p>
+                <h2>逐级走进中国</h2>
+              </div>
+              <span class="result-count" id="region-count"></span>
+            </div>
+            <div class="region-nav">
+              <button class="back-button" id="region-back" type="button" hidden>
+                <svg class="icon"><use href="#i-chevron-left"/></svg>上一级
+              </button>
+              <div class="region-crumb" id="region-crumb">全国</div>
+            </div>
+            <p class="region-desc" id="region-desc">34 个省级行政区，点击进入省、市、区县，地图会同步放大。</p>
+            <div class="region-grid" id="region-list"></div>
+            <div class="region-hint">
+              <svg class="icon"><use href="#i-map"/></svg>
+              <span>也可以直接在地图上点击边界。滚轮放大到县级后，道路与街道会随底图出现。</span>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="talk" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TRAVELERS' TALK</p>
+                <h2>大家都在聊</h2>
+              </div>
+              <button class="refresh-button" id="talk-refresh" type="button" aria-label="刷新讨论">
+                <svg class="icon"><use href="#i-refresh"/></svg>
+              </button>
+            </div>
+            <p class="talk-intro">不用登录，留下你的经验。点开任意地点（包括地图上的兴趣点），就能加入那一桌的讨论。</p>
+            <div class="talk-list" id="talk-list"></div>
+          </section>
+
+          <section class="tab-panel trip-panel" data-panel="trip" role="tabpanel" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">ONE-DAY ROUTE</p>
+                <h2>一日路线规划</h2>
+              </div>
+              <span class="result-count" id="trip-count-label">0 站</span>
+            </div>
+            <p class="trip-intro">选几个想去的地方，自动排成一条尽量不走回头路的线，并给出每站游玩时长和路上的时间。</p>
+            <button class="button-secondary trip-pick-button" id="trip-pick" type="button"><svg class="icon"><use href="#i-pin"/></svg>在地图上点选一个地方加入行程</button>
+
+            <div class="trip-empty" id="trip-empty">
+              <div class="trip-empty-art"><svg class="icon"><use href="#i-route"/></svg></div>
+              <h3>先挑几个地方</h3>
+              <p>点地图上的兴趣点（商场、学校、车站、酒店等），<br/>在弹窗里点「加入行程」；也可以点地点卡片上的 + 号。</p>
+              <button class="button-primary" id="trip-explore" type="button">去挑地方<svg class="icon"><use href="#i-chevron-right"/></svg></button>
+            </div>
+
+            <div class="trip-planner" id="trip-planner" hidden>
+              <div class="trip-controls">
+                <label class="trip-field">
+                  <span>出发时间</span>
+                  <input type="time" id="trip-start-time" value="09:00" step="300" />
+                </label>
+                <label class="trip-field">
+                  <span>交通方式</span>
+                  <select id="trip-mode">
+                    <option value="auto">智能混合</option>
+                    <option value="driving">驾车</option>
+                    <option value="transit">公共交通</option>
+                    <option value="walking">步行</option>
+                  </select>
+                </label>
+                <label class="trip-field trip-field-wide">
+                  <span>路线起点</span>
+                  <select id="trip-start-point">
+                    <option value="auto">自动选择（推荐）</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="trip-summary" id="trip-summary"></div>
+              <div class="trip-warnings" id="trip-warnings" hidden></div>
+              <div class="trip-timeline" id="trip-timeline"></div>
+
+              <div class="trip-panel-actions">
+                <button class="button-secondary" id="trip-fit" type="button"><svg class="icon"><use href="#i-map"/></svg>地图上查看</button>
+                <button class="button-secondary trip-clear" id="trip-clear" type="button">清空行程</button>
+              </div>
+              <p class="trip-disclaimer">出发时间按第一站开始游玩计算，起点只决定从哪一站开始。时长为推荐值，可在每站调整；交通时间为路线估算，不含排队、用餐与停车找位。点击每一段的「导航」可打开高德路线。</p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="sidebar-foot">
+          <div class="foot-note"><span class="live-dot"></span>所有旅行者都可以添加地点与参与讨论</div>
+          <button class="text-button" id="about-button" type="button">关于地图与数据</button>
+        </footer>
+      </aside>
+
+      <div class="map-controls" aria-label="地图工具">
+        <div class="control-group">
+          <button class="map-button" id="zoom-in" type="button" aria-label="放大" title="放大"><svg class="icon"><use href="#i-plus"/></svg></button>
+          <button class="map-button" id="zoom-out" type="button" aria-label="缩小" title="缩小"><svg class="icon"><use href="#i-minus"/></svg></button>
+        </div>
+        <div class="control-group">
+          <button class="map-button" id="locate-button" type="button" aria-label="定位到我的位置" title="定位到我"><svg class="icon"><use href="#i-locate"/></svg></button>
+          <button class="map-button" id="reset-button" type="button" aria-label="回到全国视野" title="回到全国"><svg class="icon"><use href="#i-globe"/></svg></button>
+          <button class="map-button" id="layers-button" type="button" aria-label="图层设置" title="图层" aria-expanded="false"><svg class="icon"><use href="#i-layers"/></svg></button>
+        </div>
+      </div>
+
+      <div class="layer-panel" id="layer-panel" hidden>
+        <div class="layer-head">
+          <div><p class="eyebrow">MAP LAYERS</p><h3>地图图层</h3></div>
+          <button class="icon-button" id="layers-close" type="button" aria-label="关闭图层设置"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="layer-section">
+          <p class="layer-label">底图</p>
+          <label class="layer-option"><input type="radio" name="basemap" value="standard" checked /><span class="radio-mark"></span><span class="layer-option-text"><strong>标准路网</strong><small>高德 · 道路 / 街道 / 地名</small></span></label>
+          <label class="layer-option"><input type="radio" name="basemap" value="satellite" /><span class="radio-mark"></span><span class="layer-option-text"><strong>卫星影像</strong><small>高德 · 山川与地貌</small></span></label>
+        </div>
+        <div class="layer-section">
+          <p class="layer-label">行政边界 <span class="layer-tip">逐级自动显现</span></p>
+          <label class="layer-option switch"><input type="checkbox" id="toggle-province" checked /><span class="switch-track"></span><span class="layer-option-text"><strong>省级边界</strong><small>34 个省级行政区</small></span></label>
+          <label class="layer-option switch"><input type="checkbox" id="toggle-city" checked /><span class="switch-track"></span><span class="layer-option-text"><strong>市级边界</strong><small>放大或进入省份后显示</small></span></label>
+          <label class="layer-option switch"><input type="checkbox" id="toggle-county" checked /><span class="switch-track"></span><span class="layer-option-text"><strong>县级边界</strong><small>放大至县级视野后显示</small></span></label>
+        </div>
+        <div class="layer-section">
+          <p class="layer-label">更详细的路网 <span class="layer-tip">辅助视图</span></p>
+          <button class="amap-entry" id="amap-entry" type="button">
+            <span class="amap-entry-logo">高德</span>
+            <span class="amap-entry-text"><strong>打开高德地图网页</strong><small>查看道路、街道、POI 与实时地点信息</small></span>
+            <svg class="icon"><use href="#i-arrow-up-right"/></svg>
+          </button>
+        </div>
+        <div class="layer-section">
+          <p class="layer-label">兴趣点 POI <span class="layer-tip" id="poi-coverage">正在装载…</span></p>
+          <label class="layer-option switch">
+            <input type="checkbox" id="toggle-poi" checked />
+            <span class="switch-track"></span>
+            <span class="layer-option-text"><strong>显示兴趣点</strong><small>放大后标出名称与类型 · 点击可加入行程</small></span>
+          </label>
+          <div class="poi-category-grid" id="poi-category-filters">
+            <label class="poi-check" data-poi-category="food"><input type="checkbox" checked /><span class="poi-dot food"></span>餐饮美食<small id="poi-count-food"></small></label>
+            <label class="poi-check" data-poi-category="shopping"><input type="checkbox" checked /><span class="poi-dot shopping"></span>购物<small id="poi-count-shopping"></small></label>
+            <label class="poi-check" data-poi-category="sight"><input type="checkbox" checked /><span class="poi-dot sight"></span>旅游景点<small id="poi-count-sight"></small></label>
+            <label class="poi-check" data-poi-category="hotel"><input type="checkbox" checked /><span class="poi-dot hotel"></span>酒店住宿<small id="poi-count-hotel"></small></label>
+            <label class="poi-check" data-poi-category="transport"><input type="checkbox" checked /><span class="poi-dot transport"></span>交通<small id="poi-count-transport"></small></label>
+            <label class="poi-check" data-poi-category="other"><input type="checkbox" checked /><span class="poi-dot other"></span>服务与其他<small id="poi-count-other"></small></label>
+          </div>
+          <div class="poi-city-quick">
+            <p class="poi-city-quick-title">快速定位到已收录市州</p>
+            <div class="poi-city-chips" id="poi-city-chips"></div>
+          </div>
+          <p class="poi-source-note">D161 / OSM 历史快照 · 截至去年 · 已转高德坐标</p>
+        </div>
+        <div class="layer-section">
+          <p class="layer-label">地图标记</p>
+          <div class="layer-categories" id="layer-categories">
+            <label class="category-check" data-category="sight"><input type="checkbox" checked /><span class="chip-dot sight"></span>必去风景</label>
+            <label class="category-check" data-category="food"><input type="checkbox" checked /><span class="chip-dot food"></span>必吃味道</label>
+            <label class="category-check" data-category="experience"><input type="checkbox" checked /><span class="chip-dot experience"></span>在地体验</label>
+            <label class="category-check" data-category="night"><input type="checkbox" checked /><span class="chip-dot night"></span>夜市烟火</label>
+          </div>
+        </div>
+        <p class="layer-footnote">边界数据仅用于旅行展示，不作为测绘或行政依据。</p>
+      </div>
+
+      <div class="map-status" aria-live="polite">
+        <div class="status-main">
+          <span class="status-dot"></span>
+          <span id="status-region">全国视野</span>
+          <span class="status-sep">/</span>
+          <strong id="status-level">省级</strong>
+        </div>
+        <div class="status-sub" id="status-hint">点击省份进入下一级 · 滚轮可缩放</div>
+      </div>
+
+      <div class="legend" id="legend" aria-label="地图图例">
+        <button class="legend-item" data-category="sight" type="button"><span class="chip-dot sight"></span>必去</button>
+        <button class="legend-item" data-category="food" type="button"><span class="chip-dot food"></span>必吃</button>
+        <button class="legend-item" data-category="experience" type="button"><span class="chip-dot experience"></span>体验</button>
+        <button class="legend-item" data-category="night" type="button"><span class="chip-dot night"></span>夜市</button>
+      </div>
+
+      <section class="detail-panel" id="detail-panel" hidden aria-label="地点详情" aria-live="polite">
+        <button class="detail-floating-close" id="detail-floating-close" type="button" aria-label="关闭详情">
+          <svg class="icon"><use href="#i-close"/></svg>
+        </button>
+        <div class="detail-scroll" id="detail-content"></div>
+      </section>
+
+      <div class="picking-bar" id="picking-bar" hidden>
+        <div class="picking-pulse"></div>
+        <strong>在地图上点一下，标记你的宝藏地</strong>
+        <button class="picking-cancel" id="picking-cancel" type="button">取消</button>
+      </div>
+
+      <div class="scrim" id="scrim" hidden></div>
+    </div>
+  </div>
+
+  <div class="modal-root" id="add-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="add-modal"></div>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="add-modal-title">
+      <header class="modal-head">
+        <div>
+          <p class="eyebrow">ADD A PLACE</p>
+          <h2 id="add-modal-title">标记你的宝藏地</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="add-modal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <form id="add-form" class="add-form" novalidate>
+        <div class="form-row two">
+          <label class="field"><span>地点名称 <em>*</em></span><input name="name" maxlength="40" placeholder="例如：巷子口那家牛肉面" required /></label>
+          <label class="field"><span>你的昵称</span><input name="author" id="add-author" maxlength="20" placeholder="匿名旅行者" /></label>
+        </div>
+        <fieldset class="field category-field">
+          <legend>类型 <em>*</em></legend>
+          <div class="category-options">
+            <label class="category-option"><input type="radio" name="category" value="sight" checked /><span class="cat-visual sight">景</span><span>必去风景</span></label>
+            <label class="category-option"><input type="radio" name="category" value="food" /><span class="cat-visual food">食</span><span>必吃味道</span></label>
+            <label class="category-option"><input type="radio" name="category" value="experience" /><span class="cat-visual experience">玩</span><span>在地体验</span></label>
+            <label class="category-option"><input type="radio" name="category" value="night" /><span class="cat-visual night">夜</span><span>夜市烟火</span></label>
+          </div>
+        </fieldset>
+        <div class="form-row three">
+          <label class="field"><span>省 / 直辖市</span><input name="province" maxlength="30" placeholder="四川省" /></label>
+          <label class="field"><span>市 / 州</span><input name="city" maxlength="30" placeholder="成都市" /></label>
+          <label class="field"><span>区 / 县</span><input name="county" maxlength="30" placeholder="青羊区" /></label>
+        </div>
+        <label class="field"><span>详细地址</span><input name="address" maxlength="80" placeholder="街道、门牌或店铺名，越具体越好" /></label>
+        <label class="field"><span>推荐理由 <em>*</em><small>至少 10 个字</small></span><textarea name="summary" rows="3" maxlength="300" placeholder="为什么值得专程来？有什么一定要体验或一定要吃？" required></textarea></label>
+        <div class="form-row two">
+          <label class="field"><span>最佳时节</span><input name="bestTime" maxlength="40" placeholder="例如：10–11月" /></label>
+          <label class="field"><span>建议停留</span><input name="duration" maxlength="40" placeholder="例如：半天" /></label>
+        </div>
+        <label class="field"><span>标签 <small>用逗号分隔，最多 4 个</small></span><input name="tags" maxlength="60" placeholder="例如：本地人推荐, 夜宵, 老字号" /></label>
+        <div class="field">
+          <span class="field-label">坐标 <em>*</em><small>可手动填写，或在地图上点选</small></span>
+          <div class="coordinate-row">
+            <label class="coord-input"><span>纬度</span><input name="lat" id="add-lat" type="number" step="0.000001" min="3" max="54" placeholder="30.659462" required /></label>
+            <label class="coord-input"><span>经度</span><input name="lng" id="add-lng" type="number" step="0.000001" min="73" max="136" placeholder="104.065735" required /></label>
+            <button class="pick-button" id="pick-on-map" type="button"><svg class="icon"><use href="#i-pin"/></svg>在地图上点选</button>
+          </div>
+        </div>
+        <p class="form-error" id="add-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="button-secondary" type="button" data-close-modal="add-modal">取消</button>
+          <button class="button-primary" type="submit" id="add-submit">发布到地图<svg class="icon"><use href="#i-arrow-up-right"/></svg></button>
+        </div>
+        <p class="form-legal">发布即表示你愿意让所有旅行者看到这条推荐。请勿填写广告、隐私或违法信息。</p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-root" id="about-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="about-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+      <header class="modal-head">
+        <div><p class="eyebrow">ABOUT THIS MAP</p><h2 id="about-modal-title">关于拾味山河</h2></div>
+        <button class="icon-button" type="button" data-close-modal="about-modal" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="about-body">
+        <p class="about-lead">一张由旅行者共同书写的中国旅行必体验地图。先看山河，再找味道；从省、市、区县一路放大到街道，把“下次一定去”变成真的出发。</p>
+        <div class="about-grid">
+          <div><strong id="about-admin">—</strong><span>个行政区边界</span></div>
+          <div><strong id="about-spots">—</strong><span>个目的地</span></div>
+          <div><strong id="about-comments">—</strong><span>条旅行讨论</span></div>
+        </div>
+        <h3>地图能看多细？</h3>
+        <p>覆盖 34 个省级行政区、363 个地级行政区与 2,840 个区县边界（含直辖市区）。点击边界或使用搜索逐级进入；继续放大，底图会呈现道路、街道与沿线地名，直到道路级视野。</p>
+        <h3>兴趣点数据覆盖到哪里？</h3>
+        <p>当前导入的压缩包实际包含 <strong id="about-poi-coverage">20</strong> 个市州，去重后导入 <strong id="about-poi-count">—</strong> 条有名称的 POI，涵盖餐饮、购物、景点、酒店、交通和部分服务设施。地图放大到市/县视野后按聚合点显示，继续放大可查看单点，并会直接标出名称与类型；点击标签或圆点即可打开弹窗加入行程，可在图层里关闭、筛选类别或快速定位到已收录市州。它不是全国完整数据；无名称、军事/监控类点位已剔除，其他地区需要后续批次继续补齐。</p>
+        <h3>一日路线怎么排？</h3>
+        <p>在地点卡片或详情中点击「加入行程」，再打开「行程规划」。系统会按不回头原则自动排列 2–8 个地点，计算每一站的推荐游玩时长、预计到达/离开时间和两站之间的交通时间；每一段都能直接打开高德路线导航。行程只保存在你的浏览器里，不影响其他旅行者。</p>
+        <h3>讨论如何运作？</h3>
+        <p>无需注册，填写昵称即可在地点下发言、回复和点赞。你可以套用「宝藏美食」「一日游复盘」「拍照机位」「避坑攻略」等模板，也可以自由讨论。地点、游玩时间、建议天气、宝藏美食店面和照片全部是选填项；照片会压缩后保存在本地服务中，帮助后来的人按图寻找。昵称与匿名设备标识只保存在你的浏览器中；服务端保存评论内容以让所有访问者看到。请文明讨论，尊重当地人与旅行者。</p>
+        <h3>数据与边界说明</h3>
+        <p>行政区划边界来自阿里云 DataV.GeoAtlas；底图与道路瓦片来自高德地图，点击“高德详图”还会嵌入高德地图网页，辅助查看更详细的路网、街道与 POI。所有地图内容仅用于旅行展示与交流，不作为测绘、导航或行政依据。营业时间、预约规则、门票等信息会变化，出发前请以官方渠道为准。初始评论为产品演示内容。</p>
+        <p class="about-tech">零依赖 Node.js + 内置 SQLite · Leaflet 本地渲染 · 同一局域网内可多人访问</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-root amap-modal-root" id="amap-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="amap-modal"></div>
+    <div class="amap-modal-card" role="dialog" aria-modal="true" aria-labelledby="amap-modal-title">
+      <header class="amap-modal-head">
+        <div class="amap-title">
+          <span class="amap-wordmark">高德地图</span>
+          <div>
+            <h2 id="amap-modal-title">路网详图</h2>
+            <p id="amap-query-label">辅助呈现 · 当前视野</p>
+          </div>
+        </div>
+        <div class="amap-head-actions">
+          <a class="amap-external" id="amap-external" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer">
+            新窗口打开<svg class="icon"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <button class="icon-button" type="button" data-close-modal="amap-modal" aria-label="关闭高德详图">
+            <svg class="icon"><use href="#i-close"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="amap-frame-box">
+        <iframe id="amap-frame" title="高德地图网页路网详图" src="about:blank" loading="lazy" referrerpolicy="no-referrer" allow="geolocation; fullscreen; clipboard-write"></iframe>
+        <div class="amap-loading" id="amap-loading">
+          <div class="amap-loading-mark">高德</div>
+          <p>正在载入高德地图网页…</p>
+          <small>若长时间空白，请使用右上角“新窗口打开”</small>
+        </div>
+      </div>
+      <footer class="amap-modal-foot">
+        <span>路网、街道与 POI 由高德地图网页提供 · 页面内如有高德活动提示可直接关闭 · 仅作旅行辅助参考</span>
+        <span class="amap-live-dot"></span>
+      </footer>
+    </div>
+  </div>
+
+
+  <div class="modal-root poi-discuss-root" id="poi-discuss-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="poi-discuss-modal"></div>
+    <div class="modal-card poi-discuss-card" role="dialog" aria-modal="true" aria-labelledby="poi-discuss-title">
+      <header class="modal-head poi-discuss-head">
+        <div class="poi-discuss-title-wrap">
+          <p class="eyebrow">PLACE DISCUSSION · 地点讨论</p>
+          <h2 id="poi-discuss-title">聊聊这个地方</h2>
+          <div class="poi-discuss-place" id="poi-discuss-place"></div>
+        </div>
+        <button class="icon-button" type="button" data-close-modal="poi-discuss-modal" aria-label="关闭讨论"><svg class="icon"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="poi-discuss-body" id="poi-discuss-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/app.js?v=20261217b"></script>
+</body>
+</html>

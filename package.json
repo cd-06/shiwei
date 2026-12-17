@@ -1,0 +1,14 @@
+{
+  "name": "shiwei-shanhe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "拾味山河 · 中国旅行必体验地图：省/市/县逐级下钻、旅行地点标记与多人讨论",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "fetch:geo": "node scripts/fetch-geo.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

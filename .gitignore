@@ -1,0 +1,20 @@
+node_modules/
+.npm-cache/
+.edge-profile*/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/test-*.db*
+data/uploads/
+data/test-uploads/
+data/poi-source/
+data/poi-summary.json
+*.log
+.DS_Store
+
+# 本地大体积安装包与素材压缩包，不纳入版本库
+BaiduNetdisk*.exe
+*.zip
+
+# 工作区工具数据（不随项目发布）
+.workbuddy/

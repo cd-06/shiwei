@@ -1,0 +1,10 @@
+{
+  "provinceLevel": 34,
+  "prefectureLevel": 363,
+  "municipalityDistricts": 112,
+  "countyLevel": 2840,
+  "specialAreas": 1,
+  "totalBoundaries": 3238,
+  "requests": 363,
+  "failures": []
+}

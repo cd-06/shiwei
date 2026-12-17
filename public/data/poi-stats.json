@@ -1,0 +1,264 @@
+{
+  "generatedAt": "2026-12-15T11:07:33+08:00",
+  "source": "D161中国POI数据 / 分市 shapefile",
+  "asOf": "用户提供的历史快照（截至去年）",
+  "coordinateSystem": "GCJ-02（由原始 WGS84 转换）",
+  "coverage": [
+    {
+      "region": "北京市",
+      "province": "北京市",
+      "records": 20810
+    },
+    {
+      "region": "厦门市",
+      "province": "福建省",
+      "records": 1367
+    },
+    {
+      "region": "安庆市",
+      "province": "安徽省",
+      "records": 167
+    },
+    {
+      "region": "安康市",
+      "province": "陕西省",
+      "records": 82
+    },
+    {
+      "region": "安阳市",
+      "province": "河南省",
+      "records": 96
+    },
+    {
+      "region": "安顺市",
+      "province": "贵州省",
+      "records": 217
+    },
+    {
+      "region": "巴中市",
+      "province": "四川省",
+      "records": 58
+    },
+    {
+      "region": "巴彦淖尔市",
+      "province": "内蒙古自治区",
+      "records": 131
+    },
+    {
+      "region": "巴音郭楞蒙古自治州",
+      "province": "新疆维吾尔自治区",
+      "records": 729
+    },
+    {
+      "region": "澳门特别行政区",
+      "province": "澳门特别行政区",
+      "records": 1897
+    },
+    {
+      "region": "珠海市",
+      "province": "广东省",
+      "records": 1106
+    },
+    {
+      "region": "白城市",
+      "province": "吉林省",
+      "records": 35
+    },
+    {
+      "region": "白沙黎族自治县",
+      "province": "海南省",
+      "records": 2
+    },
+    {
+      "region": "阿克苏地区",
+      "province": "新疆维吾尔自治区",
+      "records": 318
+    },
+    {
+      "region": "阿勒泰地区",
+      "province": "新疆维吾尔自治区",
+      "records": 430
+    },
+    {
+      "region": "阿坝藏族羌族自治州",
+      "province": "四川省",
+      "records": 644
+    },
+    {
+      "region": "阿拉善盟",
+      "province": "内蒙古自治区",
+      "records": 857
+    },
+    {
+      "region": "阿拉尔市",
+      "province": "新疆维吾尔自治区",
+      "records": 180
+    },
+    {
+      "region": "阿里地区",
+      "province": "西藏自治区",
+      "records": 445
+    },
+    {
+      "region": "鞍山市",
+      "province": "辽宁省",
+      "records": 69
+    }
+  ],
+  "coverageCount": 20,
+  "rawRecords": 29640,
+  "imported": 17168,
+  "named": 17168,
+  "skippedNoName": 11967,
+  "skippedShortName": 41,
+  "skippedBadCoordinates": 0,
+  "skippedOutsideChina": 0,
+  "skippedGenericName": 16,
+  "skippedSensitive": 192,
+  "skippedSuspiciousName": 142,
+  "skippedCodeOnlyName": 2,
+  "renamedStations": 104,
+  "duplicates": 112,
+  "categoryCounts": {
+    "hotel": 1147,
+    "food": 5726,
+    "sight": 2974,
+    "other": 4387,
+    "shopping": 2765,
+    "transport": 169
+  },
+  "categoryLabels": {
+    "food": "餐饮美食",
+    "shopping": "购物",
+    "sight": "旅游景点",
+    "hotel": "酒店住宿",
+    "transport": "交通",
+    "other": "服务与其他"
+  },
+  "topFclasses": [
+    [
+      "restaurant",
+      3291
+    ],
+    [
+      "attraction",
+      1244
+    ],
+    [
+      "bank",
+      1203
+    ],
+    [
+      "fast_food",
+      909
+    ],
+    [
+      "cafe",
+      899
+    ],
+    [
+      "hotel",
+      870
+    ],
+    [
+      "tower",
+      617
+    ],
+    [
+      "supermarket",
+      592
+    ],
+    [
+      "clothes",
+      576
+    ],
+    [
+      "convenience",
+      551
+    ],
+    [
+      "artwork",
+      438
+    ],
+    [
+      "memorial",
+      421
+    ],
+    [
+      "viewpoint",
+      306
+    ],
+    [
+      "toilet",
+      299
+    ],
+    [
+      "tourist_info",
+      280
+    ],
+    [
+      "bakery",
+      259
+    ],
+    [
+      "ruins",
+      224
+    ],
+    [
+      "shelter",
+      169
+    ],
+    [
+      "bar",
+      167
+    ],
+    [
+      "hairdresser",
+      153
+    ],
+    [
+      "pharmacy",
+      150
+    ],
+    [
+      "bicycle_rental",
+      145
+    ],
+    [
+      "hospital",
+      136
+    ],
+    [
+      "school",
+      131
+    ],
+    [
+      "post_office",
+      124
+    ],
+    [
+      "atm",
+      111
+    ],
+    [
+      "museum",
+      108
+    ],
+    [
+      "hostel",
+      97
+    ],
+    [
+      "cinema",
+      97
+    ],
+    [
+      "guesthouse",
+      95
+    ]
+  ],
+  "alternateNameFields": {
+    "name_1": 16
+  },
+  "note": "已收录 20 个市州；无名称的 POI 未导入地图；公共自行车站点名称末尾的编号已清洗。"
+}
