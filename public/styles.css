@@ -1558,7 +1558,9 @@ body.is-satellite #map.map--paper::before { display: none; }
 .poi-popup-wrap .leaflet-popup-close-button:hover { color: var(--ink); }
 .poi-popup { min-width: 210px; max-width: 272px; padding: 12px 13px 10px; }
 .poi-popup-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-.poi-popup-category { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--poi) 12%, transparent); color: var(--poi); font-size: 7.5px; font-weight: 600; }
+.poi-popup-badges { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.poi-popup-category { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 4px; background: color-mix(in srgb, var(--poi) 12%, transparent); color: var(--poi); font-size: 7.5px; font-weight: 600; white-space: nowrap; }
+.poi-popup-type { display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 4px; background: color-mix(in srgb, var(--ink-deep) 6%, transparent); color: var(--ink-soft); font-size: 7.5px; white-space: nowrap; }
 .poi-popup-region { min-width: 0; font-size: 7.5px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .poi-popup > strong { display: block; padding-right: 18px; font-family: var(--serif); font-size: 15px; line-height: 1.4; color: var(--ink-deep); }
 .poi-popup-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 7px; border-top: 1px solid var(--line); }

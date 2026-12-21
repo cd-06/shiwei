@@ -109,5 +109,6 @@ git push
 
 - 仓库：<https://github.com/cd-06/shiwei>
 - 分支：`main`
-- 首次提交：见仓库提交记录（提交信息 `feat: 初始化拾味山河旅行地图项目`）
+- 首次提交：`123576b` — `feat: 初始化拾味山河旅行地图项目`
+- 上传文件：128 个（`README.md`、`server.mjs`、`public/`、`data/`、`docs/`、`scripts/`、`start.bat` 等），仓库体积约 50MB，最大的单个文件是 `public/data/pois.geojson`（5MB）
 - 服务入口：`start.bat` 或 `npm start`（需要 Node.js 24+），浏览器访问 <http://localhost:4173>

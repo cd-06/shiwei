@@ -1364,11 +1364,15 @@
     const category = POI_CATEGORY[poi.category] || POI_CATEGORY.other;
     const inTrip = state.trip.ids.includes(`poi:${poi.id}`);
     const discussCount = state.poiCommentCounts.get(poi.id) || 0;
+    const typeCn = poiLabelType(poi);
     const amapUrl = `https://uri.amap.com/marker?position=${encodeURIComponent(`${poi.lng.toFixed(6)},${poi.lat.toFixed(6)}`)}&name=${encodeURIComponent(poi.name)}&src=shiwei-poi&coordinate=gaode&callnative=0`;
     return `
       <div class="poi-popup">
         <div class="poi-popup-top">
-          <span class="poi-popup-category" style="--poi:${category.color}">${category.label}</span>
+          <span class="poi-popup-badges">
+            <span class="poi-popup-category" style="--poi:${category.color}">${category.label}</span>
+            ${typeCn ? `<span class="poi-popup-type">${escapeHTML(typeCn)}</span>` : ''}
+          </span>
           <span class="poi-popup-region">${escapeHTML(poiRegionLabel(poi))}</span>
         </div>
         <strong>${escapeHTML(poi.name)}</strong>

@@ -11,7 +11,7 @@
 说明：
 - 原始数据为 WGS84，展示底图为高德 GCJ-02，因此输出时转换为 GCJ-02。
 - 只保留有名称的 POI；没有名称的观测点无法帮助旅行者寻找，不进入地图。
-- 原始数据覆盖的是压缩包内的 17 个市州，不是全国。
+- 原始数据覆盖的是用户分批提供的 D161 分市数据（当前 21 个市州），不是全国。
 """
 import glob
 import json
@@ -24,6 +24,7 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = os.path.join(ROOT, "data", "poi-source", "遥感", "D161中国POI数据", "分市")
 ADMIN_INDEX = os.path.join(ROOT, "public", "data", "admin-index.json")
+FCLASS_CN_PATH = os.path.join(ROOT, "scripts", "fclass-cn.json")
 OUT_GEOJSON = os.path.join(ROOT, "public", "data", "pois.geojson")
 OUT_STATS = os.path.join(ROOT, "public", "data", "poi-stats.json")
 
@@ -57,6 +58,9 @@ EXCLUDED_FCLASSES = {
 }
 # 数据中有一批名为 chin ... / radar dome / military checkpoint 的边境设施。
 SUSPICIOUS_NAME = re.compile(r"(^|\b)chin(\b|$)|radar|military|check ?point|police|surveillance|prison|embassy", re.I)
+# 福州批次原始数据中有 2#/3#/5# 等楼栋编号和 10/22 等纯数字名称，无法指代地点，只在该批次剔除。
+LOCAL_CODE_NAME = re.compile(r"^\d{1,3}#?$")
+LOCAL_CODE_REGIONS = {"福州市"}
 CATEGORY_LABELS = {
     "food": "餐饮美食",
     "shopping": "购物",
@@ -65,6 +69,9 @@ CATEGORY_LABELS = {
     "transport": "交通",
     "other": "服务与其他",
 }
+# fclass → 中文类型名，供前端标签与弹窗显示（如 hotel → 酒店）
+with open(FCLASS_CN_PATH, encoding="utf-8") as _f:
+    FCLASS_CN = json.load(_f)
 
 
 def read_dbf(path):
@@ -209,6 +216,7 @@ skipped_generic_name = 0
 skipped_sensitive = 0
 skipped_suspicious = 0
 skipped_code_name = 0
+skipped_local_code = 0
 renamed = 0
 duplicates = 0
 seen_ids = set()
@@ -246,6 +254,9 @@ for dbf in sorted(glob.glob(os.path.join(BASE, "*.dbf"))):
         if len(name) < 2:
             skipped_short_name += 1
             continue
+        if region in LOCAL_CODE_REGIONS and LOCAL_CODE_NAME.fullmatch(name):
+            skipped_local_code += 1
+            continue
         if SUSPICIOUS_NAME.search(name):
             skipped_suspicious += 1
             continue
@@ -282,6 +293,7 @@ for dbf in sorted(glob.glob(os.path.join(BASE, "*.dbf"))):
                 "name": name,
                 "category": category,
                 "fclass": fclass,
+                "fclass_cn": FCLASS_CN.get(fclass, fclass),
                 "code": record.get("code", 0),
                 "province": province,
                 "city": city,
@@ -320,6 +332,7 @@ stats = {
     "skippedSensitive": skipped_sensitive,
     "skippedSuspiciousName": skipped_suspicious,
     "skippedCodeOnlyName": skipped_code_name,
+    "skippedLocalCodeName": skipped_local_code,
     "renamedStations": renamed,
     "duplicates": duplicates,
     "categoryCounts": dict(category_counts),
@@ -334,5 +347,5 @@ with open(OUT_STATS, "w", encoding="utf-8") as f:
 print("features", len(features))
 print("category counts", dict(category_counts))
 print("coverage", len(coverage), [item["region"] for item in coverage])
-print("skipped no name", skipped_no_name, "short", skipped_short_name, "bad coords", skipped_bad_coords, "outside", skipped_outside, "generic", skipped_generic_name, "sensitive", skipped_sensitive, "suspicious", skipped_suspicious, "code-only", skipped_code_name, "duplicates", duplicates, "renamed", renamed)
+print("skipped no name", skipped_no_name, "short", skipped_short_name, "bad coords", skipped_bad_coords, "outside", skipped_outside, "generic", skipped_generic_name, "sensitive", skipped_sensitive, "suspicious", skipped_suspicious, "code-only", skipped_code_name, "local-code", skipped_local_code, "duplicates", duplicates, "renamed", renamed)
 print("output", OUT_GEOJSON, os.path.getsize(OUT_GEOJSON), "bytes")
