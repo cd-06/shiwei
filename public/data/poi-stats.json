@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T13:11:08+08:00",
+  "generatedAt": "2026-12-21T13:50:47+08:00",
   "source": "D161中国POI数据 / 分市 shapefile",
   "asOf": "用户提供的历史快照（截至去年）",
   "coordinateSystem": "GCJ-02（由原始 WGS84 转换）",
@@ -48,6 +48,16 @@
       "region": "巴音郭楞蒙古自治州",
       "province": "新疆维吾尔自治区",
       "records": 729
+    },
+    {
+      "region": "泉州市",
+      "province": "福建省",
+      "records": 1600
+    },
+    {
+      "region": "漳州市",
+      "province": "福建省",
+      "records": 567
     },
     {
       "region": "澳门特别行政区",
@@ -110,28 +120,29 @@
       "records": 69
     }
   ],
-  "coverageCount": 21,
-  "rawRecords": 31773,
-  "imported": 18217,
-  "named": 18217,
-  "skippedNoName": 13017,
-  "skippedShortName": 53,
+  "coverageCount": 23,
+  "rawRecords": 33940,
+  "imported": 18809,
+  "named": 18809,
+  "skippedNoName": 14511,
+  "skippedShortName": 54,
   "skippedBadCoordinates": 0,
   "skippedOutsideChina": 0,
   "skippedGenericName": 16,
-  "skippedSensitive": 201,
-  "skippedSuspiciousName": 143,
+  "skippedSensitive": 206,
+  "skippedSuspiciousName": 144,
   "skippedCodeOnlyName": 2,
-  "skippedLocalCodeName": 5,
-  "renamedStations": 104,
-  "duplicates": 119,
+  "skippedLocalCodeName": 10,
+  "skippedPoliticalName": 63,
+  "renamedStations": 107,
+  "duplicates": 125,
   "categoryCounts": {
-    "hotel": 1215,
-    "food": 5951,
-    "sight": 3239,
-    "other": 4752,
-    "shopping": 2890,
-    "transport": 170
+    "hotel": 1265,
+    "food": 6128,
+    "sight": 3376,
+    "other": 4888,
+    "shopping": 2956,
+    "transport": 196
   },
   "categoryLabels": {
     "food": "餐饮美食",
@@ -144,59 +155,59 @@
   "topFclasses": [
     [
       "restaurant",
-      3398
+      3490
     ],
     [
       "attraction",
-      1310
+      1371
     ],
     [
       "bank",
-      1244
+      1255
     ],
     [
       "fast_food",
-      958
+      992
     ],
     [
       "cafe",
-      951
+      986
     ],
     [
       "hotel",
-      918
+      954
     ],
     [
       "tower",
-      627
+      633
     ],
     [
       "supermarket",
-      618
-    ],
-    [
-      "clothes",
-      583
+      631
     ],
     [
       "convenience",
-      578
+      598
+    ],
+    [
+      "clothes",
+      592
     ],
     [
       "artwork",
-      469
+      484
     ],
     [
       "memorial",
-      437
+      449
     ],
     [
       "viewpoint",
-      395
+      410
     ],
     [
       "tourist_info",
-      311
+      318
     ],
     [
       "toilet",
@@ -204,67 +215,67 @@
     ],
     [
       "bakery",
-      265
+      272
     ],
     [
       "shelter",
-      243
+      247
     ],
     [
       "ruins",
-      229
+      235
     ],
     [
       "school",
-      181
-    ],
-    [
-      "bar",
-      171
+      201
     ],
     [
       "hospital",
-      163
+      182
     ],
     [
-      "hairdresser",
-      153
-    ],
-    [
-      "pharmacy",
-      151
+      "bar",
+      174
     ],
     [
       "bicycle_rental",
-      146
+      169
+    ],
+    [
+      "hairdresser",
+      155
+    ],
+    [
+      "pharmacy",
+      152
     ],
     [
       "post_office",
-      132
+      138
     ],
     [
       "museum",
-      123
-    ],
-    [
-      "mall",
-      116
-    ],
-    [
-      "atm",
-      114
+      130
     ],
     [
       "hostel",
-      113
+      121
+    ],
+    [
+      "mall",
+      120
     ],
     [
       "town_hall",
-      105
+      118
+    ],
+    [
+      "atm",
+      116
     ]
   ],
   "alternateNameFields": {
     "name_1": 16
   },
-  "note": "已收录 21 个市州；无名称的 POI 未导入地图；公共自行车站点名称末尾的编号已清洗。"
+  "note": "已收录 23 个市州；无名称的 POI 未导入地图；公共自行车站点名称末尾的编号已清洗。"
 }

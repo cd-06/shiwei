@@ -61,6 +61,17 @@ SUSPICIOUS_NAME = re.compile(r"(^|\b)chin(\b|$)|radar|military|check ?point|poli
 # 福州批次原始数据中有 2#/3#/5# 等楼栋编号和 10/22 等纯数字名称，无法指代地点，只在该批次剔除。
 LOCAL_CODE_NAME = re.compile(r"^\d{1,3}#?$")
 LOCAL_CODE_REGIONS = {"福州市"}
+# 泉州（含金门区域）、漳州批次带有涉政治/军事等敏感名称，以及 W013、0.9km 类编号名称；
+# 只在新增批次剔除，既有 21 个市州图层保持不变。
+NEW_BATCH_REGIONS = {"泉州市", "漳州市"}
+NEW_BATCH_SENSITIVE_NAME = re.compile(
+    r"中華民國|民国|民國|總統|总统|蔣公|蒋公|蔣經國|蒋经国|俞大維|胡璉|中正|國軍|国军|毋忘在莒|反空降|"
+    r"解放軍|解放军|部隊|部队|軍事|军事|軍區|军区|武警|台灣|臺灣|台湾|地方法院|人民法院|法院|警察|海巡|公所|"
+    r"中共|黨校|党校|戰鬥|战斗|砲|炮|陣地|阵地|據點|据点|營區|营区|戰史|战史|戰役|战役|民防|坑道|"
+    r"八二三|壽與國同|陣亡將士|巷戰|巷战|國立|国立|精神堡壘|精神堡垒|勇士堡|鐵漢堡|雄獅堡|三角堡|"
+    r"勝利門|胜利门|古寧頭|古宁头|中興在望|中兴在望|莒光|地雷|中南海"
+)
+NEW_BATCH_CODE_NAME = re.compile(r"^\d{1,3}#?$|^\d+(\.\d+)?km$|^[A-Za-z]{1,2}\d{3,5}$")
 CATEGORY_LABELS = {
     "food": "餐饮美食",
     "shopping": "购物",
@@ -217,6 +228,7 @@ skipped_sensitive = 0
 skipped_suspicious = 0
 skipped_code_name = 0
 skipped_local_code = 0
+skipped_political_name = 0
 renamed = 0
 duplicates = 0
 seen_ids = set()
@@ -260,6 +272,13 @@ for dbf in sorted(glob.glob(os.path.join(BASE, "*.dbf"))):
         if SUSPICIOUS_NAME.search(name):
             skipped_suspicious += 1
             continue
+        if region in NEW_BATCH_REGIONS:
+            if NEW_BATCH_CODE_NAME.fullmatch(name):
+                skipped_local_code += 1
+                continue
+            if NEW_BATCH_SENSITIVE_NAME.search(name):
+                skipped_political_name += 1
+                continue
         if name in {city, province, "中国", "西藏自治区", "内蒙古自治区", "新疆维吾尔自治区"}:
             skipped_generic_name += 1
             continue
@@ -333,6 +352,7 @@ stats = {
     "skippedSuspiciousName": skipped_suspicious,
     "skippedCodeOnlyName": skipped_code_name,
     "skippedLocalCodeName": skipped_local_code,
+    "skippedPoliticalName": skipped_political_name,
     "renamedStations": renamed,
     "duplicates": duplicates,
     "categoryCounts": dict(category_counts),
@@ -347,5 +367,5 @@ with open(OUT_STATS, "w", encoding="utf-8") as f:
 print("features", len(features))
 print("category counts", dict(category_counts))
 print("coverage", len(coverage), [item["region"] for item in coverage])
-print("skipped no name", skipped_no_name, "short", skipped_short_name, "bad coords", skipped_bad_coords, "outside", skipped_outside, "generic", skipped_generic_name, "sensitive", skipped_sensitive, "suspicious", skipped_suspicious, "code-only", skipped_code_name, "local-code", skipped_local_code, "duplicates", duplicates, "renamed", renamed)
+print("skipped no name", skipped_no_name, "short", skipped_short_name, "bad coords", skipped_bad_coords, "outside", skipped_outside, "generic", skipped_generic_name, "sensitive", skipped_sensitive, "suspicious", skipped_suspicious, "code-only", skipped_code_name, "local-code", skipped_local_code, "political", skipped_political_name, "duplicates", duplicates, "renamed", renamed)
 print("output", OUT_GEOJSON, os.path.getsize(OUT_GEOJSON), "bytes")
